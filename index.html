@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive password strength checker with real-time validation and humorous feedback">
+    <title>Password Strength Checker</title>
+
+    <!-- External CSS Libraries -->
+    <!-- Bootstrap  -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container-wrapper">
+        <!-- Main form container -->
+        <main class="form-signin">
+            <div class="app-header">
+                <h1><i class="fa-solid fa-shield-halved"></i> Password Creator</h1>
+                <p class="app-subtitle">Let's create a password that even your future self will remember!</p>
+            </div>
+            <div class="info-banner">
+                <strong><i class="fa-solid fa-wand-magic-sparkles"></i> The Password Recipe:</strong>
+                Mix together at least 8 characters, toss in some uppercase and lowercase letters, sprinkle in a number, add a special character for zest, and avoid the obvious choices (we're looking at you, "password123").
+            </div>
+
+            <!-- ============================================
+                PASSWORD FORM
+                Main form for password input and validation
+                Note: Inline event handlers are used for simplicity,
+                but could be moved to script.js for better separation of concerns
+            ============================================ -->
+            <form id="form_id" method="post" name="myform" onreset="resetForm()">
+                <!-- Password input field wrapper -->
+                <div class="password-input-wrapper">
+                    <label for="login-pwd" class="password-label">
+                        <i class="fa-solid fa-key"></i> Your New Password
+                    </label>
+
+                    <div class="password-field-container">
+                        <!-- Main password input field
+                            - type="password" hides characters by default
+                            - oninput triggers validation on every keystroke
+                            - autocomplete="new-password" prevents browser autofill -->
+                        <input
+                            type="password"
+                            class="form-control password-input"
+                            id="login-pwd"
+                            placeholder="Type your password here..."
+                            oninput="validatePassword()"
+                            autocomplete="new-password">
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePasswordVisibility()"
+                            aria-label="Toggle password visibility">
+                            <i class="fa-solid fa-eye" id="toggle-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action buttons group -->
+                <div class="btn-group">
+                    <!-- Validation trigger button -->
+                    <button type="button" class="btn-primary" id="submit" onclick="validatePassword()">
+                        <i class="fa-solid fa-check"></i> Check My Password
+                    </button>
+
+                    <!-- Reset button - clears form and validation results -->
+                    <button type="reset" class="btn-secondary">
+                        <i class="fa-solid fa-broom"></i> Start Over
+                    </button>
+                </div>
+            </form>
+
+            <!-- ============================================
+                ERROR ALERT
+                Shown when user clicks validate without entering a password
+                Hidden by default (display: none)
+            ============================================ -->
+            <div class="alert alert-danger alert-dismissible fade show" role="alert" id="invalid-pwd-alert" style="display: none;">
+                <strong><i class="fa-solid fa-triangle-exclamation"></i> Password Required!</strong> Please enter a password to check its strength.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- ============================================
+                VALIDATION RESULTS SECTION
+                Shows password strength and requirement checks
+                Hidden by default, displayed after validation
+            ============================================ -->
+            <div id="pwd-validation-results" class="strength-meter" style="display: none;">
+                <!-- Strength level badges - only one displays at a time based on score -->
+                <div>
+                    <!-- Strong badge: All 6 checks passed -->
+                    <span class="strength-badge badge-strong" id="strong-pwd" style="display: none;">
+                        <i class="fa-solid fa-circle-check"></i> Strong Password
+                    </span>
+
+                    <!-- Moderate badge: 4-5 checks passed -->
+                    <span class="strength-badge badge-moderate" id="moderate-pwd" style="display: none;">
+                        <i class="fa-solid fa-circle-exclamation"></i> Moderate Password
+                    </span>
+
+                    <!-- Weak badge: 0-3 checks passed -->
+                    <span class="strength-badge badge-weak" id="weak-pwd" style="display: none;">
+                        <i class="fa-solid fa-circle-xmark"></i> Weak Password
+                    </span>
+                </div>
+
+                <!-- ============================================
+                    REQUIREMENTS CHECKLIST
+                    Each list item represents one password requirement
+                    Structure:
+                    - Container (li) gets colored border/background when validated
+                    - Left side: icon + requirement text (updated with humorous feedback)
+                    - Right side: check/warning icon (added by JavaScript)
+                ============================================ -->
+                <ul class="requirements-list">
+                    <!-- Check 1: Minimum length requirement (8+ characters) -->
+                    <li id="length-check-container">
+                        <span>
+                            <i class="fa-solid fa-ruler"></i>
+                            <span class="requirement-text" id="length-text">At least 8 characters</span>
+                        </span>
+                        <span id="length-check"></span>
+                    </li>
+
+                    <!-- Check 2: Contains lowercase letter (a-z) -->
+                    <li id="lowercase-check-container">
+                        <span>
+                            <span class="lowercase-icon">a</span>
+                            <span class="requirement-text" id="lowercase-text">At least one lowercase letter</span>
+                        </span>
+                        <span id="lowercase-check"></span>
+                    </li>
+
+                    <!-- Check 3: Contains uppercase letter (A-Z) -->
+                    <li id="uppercase-check-container">
+                        <span>
+                            <i class="fa-solid fa-text-height"></i>
+                            <span class="requirement-text" id="uppercase-text">At least one uppercase letter</span>
+                        </span>
+                        <span id="uppercase-check"></span>
+                    </li>
+
+                    <!-- Check 4: Contains number (0-9) -->
+                    <li id="number-check-container">
+                        <span>
+                            <i class="fa-solid fa-hashtag"></i>
+                            <span class="requirement-text" id="number-text">At least one number</span>
+                        </span>
+                        <span id="number-check"></span>
+                    </li>
+
+                    <!-- Check 5: Contains special character ($, @, #) -->
+                    <li id="special-char-check-container">
+                        <span>
+                            <i class="fa-solid fa-asterisk"></i>
+                            <span class="requirement-text" id="special-char-text">At least one special character</span>
+                        </span>
+                        <span id="special-char-check"></span>
+                    </li>
+
+                    <!-- Check 6: Not a common/weak password -->
+                    <li id="no-easy-pwd-container">
+                        <span>
+                            <i class="fa-solid fa-ban"></i>
+                            <span class="requirement-text" id="no-easy-pwd-text">Not a common password</span>
+                        </span>
+                        <span id="no-easy-pwd-check"></span>
+                    </li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================================
+        EXTERNAL JAVASCRIPT LIBRARIES
+    ============================================ -->
+    <!-- Popper.js (Bootstrap tooltips and popovers) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+
+    <!-- Bootstrap JavaScript (alert dismissal and other interactive components) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+
+    <!-- Font Awesome (icons used throughout) -->
+    <script src="https://kit.fontawesome.com/b46baf09ea.js" crossorigin="anonymous"></script>
+
+    <!-- Custom JavaScript (password validation logic) -->
+    <script src="script.js"></script>
+</body>
+</html>

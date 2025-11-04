@@ -1,0 +1,556 @@
+/**
+ * ============================================
+ * PASSWORD STRENGTH CHECKER - STYLESHEET
+ * ============================================
+ *
+ * A modern, responsive design with a gradient background,
+ * smooth animations, and clear visual feedback.
+ *
+ * Color Scheme:
+ * - Primary: Purple gradient (#764ba2)
+ * - Success: Teal green (#06d6a0)
+ * - Warning: Yellow (#ffbe0b)
+ * - Danger: Hot pink (#ff006e)
+ *
+ * Structure:
+ * 1. CSS Variables (Design tokens)
+ * 2. Base & Layout
+ * 3. Form Components
+ * 4. Validation Feedback
+ * 5. Responsive Design
+ */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (Design Tokens)
+   Centralized color and style variables for
+   easy theming and consistency
+   ============================================ */
+:root {
+    /* Brand Colors */
+    --primary-color: #764ba2;      /* Main purple */
+    --primary-hover: #5e3a82;      /* Darker purple for hover states */
+
+    /* Status Colors */
+    --success-color: #06d6a0;      /* Green for passed requirements */
+    --warning-color: #ffbe0b;      /* Yellow for moderate strength */
+    --danger-color: #ff006e;       /* Pink/red for failed requirements */
+
+    /* Background & Effects */
+    --bg-gradient-start: #f8fafc;  /* Light gradient start (unused currently) */
+    --bg-gradient-end: #e0e7ff;    /* Light gradient end (unused currently) */
+    --card-shadow: 0 20px 60px rgba(118, 75, 162, 0.3);  /* Box shadow for card */
+
+    /* UI Elements */
+    --input-border: #e5e7eb;       /* Border color for inputs */
+    --text-primary: #2d3748;       /* Main text color */
+    --text-secondary: #718096;     /* Muted text color */
+}
+
+/* ============================================
+   BASE STYLES & LAYOUT
+   ============================================ */
+
+/**
+ * HTML & Body
+ * - Full viewport height for centering
+ * - Gradient background with fixed attachment
+ * - Inter font family with fallbacks
+ */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-attachment: fixed;  /* Keeps gradient fixed during scroll */
+    color: var(--text-primary);
+}
+
+/**
+ * Container Wrapper
+ * Centers the form card vertically and horizontally on the page
+ * Uses flexbox for perfect centering
+ */
+.container-wrapper {
+    min-height: 100vh;              /* Full viewport height */
+    display: flex;
+    align-items: center;            /* Vertical centering */
+    justify-content: center;        /* Horizontal centering */
+    padding: 2rem 1rem;             /* Breathing room on small screens */
+}
+
+/**
+ * Main Form Card
+ * White card container that holds all content
+ * Elevated with shadow for depth effect
+ */
+.form-signin {
+    max-width: 480px;
+    width: 100%;
+    padding: 2.5rem;
+    background: #ffffff !important;            /* Force white background */
+    background-color: rgb(255, 255, 255) !important;  /* Fallback */
+    border-radius: 20px;                       /* Rounded corners */
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);  /* Drop shadow */
+}
+
+/* ============================================
+   HEADER SECTION
+   ============================================ */
+
+/**
+ * App Header
+ * Contains the main title and subtitle
+ */
+.app-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.app-header h1 {
+    font-size: 1.875rem;            /* 30px */
+    font-weight: 700;
+    color: #2d1b3d;                 /* Dark purple for contrast */
+    margin-bottom: 0.5rem;
+}
+
+/**
+ * App Subtitle
+ * Friendly tagline below the title
+ */
+.app-subtitle {
+    color: #718096;                 /* Muted gray */
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/**
+ * Info Banner
+ * Highlighted section explaining password requirements
+ * Styled as a callout box with colored border
+ */
+.info-banner {
+    background: #f8f6fa;            /* Very light purple tint */
+    border-left: 1px solid var(--primary-color);
+    border-bottom: 1px solid var(--primary-color);
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;            /* Slightly smaller text */
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+.info-banner strong {
+    color: var(--primary-color);    /* Purple heading */
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+/* ============================================
+   FORM COMPONENTS
+   ============================================ */
+
+/**
+ * Form Group
+ * Generic container for form elements (currently unused in HTML)
+ */
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/**
+ * Password Input Section
+ */
+.password-input-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+/**
+ * Password Label
+ * Label above the password input field
+ */
+.password-label {
+    display: block;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+.password-label i {
+    color: var(--primary-color);    /* Purple key icon */
+    margin-right: 0.5rem;
+}
+
+/**
+ * Password Field Container
+ * Relative positioning to allow absolute positioning of toggle button
+ */
+.password-field-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/**
+ * Password Input Field
+ * Extra padding on right to accommodate toggle button
+ */
+.password-input {
+    font-size: 1.1rem;
+    padding: 1rem;
+    padding-right: 3rem;            /* Space for eye icon */
+}
+
+/**
+ * Toggle Password Visibility Button
+ * Eye icon button positioned inside the input field
+ * Absolute positioning within password-field-container
+ */
+.toggle-password {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);    /* Perfect vertical centering */
+    background: none;
+    border: none;
+    color: #718096;                 /* Gray by default */
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;    /* Smooth color change */
+    font-size: 1.1rem;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);    /* Purple on hover */
+}
+
+.toggle-password:focus {
+    outline: none;
+    color: var(--primary-color);    /* Purple when focused */
+}
+
+/**
+ * Form Control (Input Base Styles)
+ * Applied to all text inputs
+ * Includes focus state with purple border and subtle shadow
+ */
+.form-control {
+    border: 2px solid #e2e8f0;      /* Light gray border */
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;      /* Smooth transitions */
+    background: #ffffff;
+    color: #2d3748;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);  /* Purple border when focused */
+    box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);  /* Subtle purple glow */
+    outline: none;                  /* Remove default outline */
+    background: #ffffff;
+}
+
+/**
+ * Button Group
+ * Container for action buttons (Check & Reset)
+ * Uses flexbox with gap for equal spacing
+ */
+.btn-group {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/**
+ * Button Base Styles
+ * Shared styles for both primary and secondary buttons
+ * - Equal flex width
+ * - Uppercase text with letter spacing
+ * - Smooth transitions on all properties
+ */
+.btn-primary,
+.btn-secondary {
+    flex: 1;                        /* Equal width buttons */
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;      /* Smooth hover effects */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;          /* Slightly spaced letters */
+}
+
+/**
+ * Primary Button (Check My Password)
+ * Purple button with shadow and lift effect on hover
+ */
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 8px rgba(118, 75, 162, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);  /* Darker purple */
+    transform: translateY(-1px);    /* Subtle lift effect */
+    box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);  /* Stronger shadow */
+}
+
+/**
+ * Secondary Button (Start Over)
+ * Light gray button with border
+ */
+.btn-secondary {
+    background: #f7f8fa;            /* Very light gray */
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-secondary:hover {
+    background: #edf0f5;            /* Slightly darker gray */
+    border-color: #cbd5e0;          /* Darker border */
+}
+
+/* ============================================
+   VALIDATION FEEDBACK SECTION
+   ============================================ */
+
+/**
+ * Strength Meter Container
+ * Section that displays validation results
+ * Hidden by default, shown after validation
+ */
+.strength-meter {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #e9ecef;  /* Divider line */
+}
+
+/**
+ * Strength Badge Base
+ * Pill-shaped badges showing overall password strength
+ * Only one is visible at a time based on score
+ */
+.strength-badge {
+    display: inline-block;
+    padding: 0.625rem 1.25rem;
+    border-radius: 50px;            /* Full pill shape */
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+/**
+ * Strong Password Badge (Green)
+ * Displayed when all 6 requirements are met
+ */
+.badge-strong {
+    background: #d0f4ea;            /* Light teal background */
+    color: #047857;                 /* Dark green text */
+}
+
+/**
+ * Moderate Password Badge (Yellow)
+ * Displayed when 4-5 requirements are met
+ */
+.badge-moderate {
+    background: #fff4d6;            /* Light yellow background */
+    color: #d97706;                 /* Orange text */
+}
+
+/**
+ * Weak Password Badge (Red/Pink)
+ * Displayed when 0-3 requirements are met
+ */
+.badge-weak {
+    background: #ffe3f1;            /* Light pink background */
+    color: #c70050;                 /* Dark pink text */
+}
+
+/**
+ * Requirements List
+ * List of password requirements with visual status indicators
+ */
+.requirements-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/**
+ * Individual Requirement Item
+ * Default state: neutral gray
+ * Changes to green (success) or red (danger) based on validation
+ */
+.requirements-list li {
+    padding: 0.875rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    background: #f8f9fa;            /* Light gray background */
+    border: 2px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;  /* Icon left, checkmark right */
+    align-items: center;
+    font-size: 0.9rem;
+    color: #495057;
+    transition: all 0.3s ease;      /* Smooth color transitions */
+}
+
+/**
+ * Success State
+ * Green styling when requirement is met
+ */
+.requirements-list li.list-group-item-success {
+    background: #d0f4ea;            /* Light green background */
+    border-color: var(--success-color);
+    color: #047857;                 /* Dark green text */
+}
+
+/**
+ * Danger State
+ * Red/pink styling when requirement is not met
+ */
+.requirements-list li.list-group-item-danger {
+    background: #ffe3f1;            /* Light pink background */
+    border-color: var(--danger-color);
+    color: #c70050;                 /* Dark pink text */
+}
+
+/**
+ * Icons within requirements
+ * Slightly larger than text for visibility
+ */
+.requirements-list li i {
+    font-size: 1.1rem;
+}
+
+.requirements-list li.list-group-item-success i {
+    color: var(--success-color);    /* Green icons */
+}
+
+.requirements-list li.list-group-item-danger i {
+    color: var(--danger-color);     /* Red/pink icons */
+}
+
+/**
+ * Custom Lowercase Icon
+ * Uses text "a" instead of an icon for the lowercase requirement
+ * Styled to match the size and appearance of Font Awesome icons
+ */
+.lowercase-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    font-weight: 700;
+    font-style: italic;
+    font-family: 'Inter', sans-serif;
+    margin-right: 0.25rem;
+    color: var(--text-secondary);   /* Default gray */
+}
+
+/**
+ * Lowercase Icon Color States
+ * Changes color based on requirement validation
+ * Uses ID selectors for specificity
+ */
+#lowercase-check-container.list-group-item-success .lowercase-icon {
+    color: var(--success-color);    /* Green when passed */
+}
+
+#lowercase-check-container.list-group-item-danger .lowercase-icon {
+    color: var(--danger-color);     /* Red/pink when failed */
+}
+
+/* ============================================
+   ALERT COMPONENTS
+   Bootstrap alert customizations
+   ============================================ */
+
+/**
+ * Alert Base Styles
+ * Used for the "Password Required" error message
+ */
+.alert {
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 2px solid;
+}
+
+/**
+ * Danger Alert (Error)
+ * Red/pink alert for errors
+ */
+.alert-danger {
+    background: #ffe3f1;
+    border-color: var(--danger-color);
+    color: #c70050;
+}
+
+/**
+ * Warning Alert (Warning)
+ * Yellow alert for warnings
+ */
+.alert-warning {
+    background: #fff4d6;
+    border-color: var(--warning-color);
+    color: #d97706;
+}
+
+/**
+ * Success Alert (Success)
+ * Green alert for success messages
+ */
+.alert-success {
+    background: #d0f4ea;
+    border-color: var(--success-color);
+    color: #047857;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   Mobile-optimized styles for smaller screens
+   ============================================ */
+
+/**
+ * Mobile Breakpoint (576px and below)
+ * Adjustments for phones and small tablets
+ * - Reduced padding on main card
+ * - Smaller heading text
+ * - Stacked buttons instead of side-by-side
+ */
+@media (max-width: 576px) {
+    .form-signin {
+        padding: 1.5rem;            /* Less padding on small screens */
+    }
+
+    .app-header h1 {
+        font-size: 1.5rem;          /* Smaller heading (24px) */
+    }
+
+    .btn-group {
+        flex-direction: column;     /* Stack buttons vertically */
+    }
+}
